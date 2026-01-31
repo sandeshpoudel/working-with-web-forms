@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GET vs POST Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .form-container {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .info {
+            background: #e7f4e7;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .info h3 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">GET vs POST Method Demo</h1>
+    
+    <div class="container">
+        <!-- GET Method Form -->
+        <div class="form-container">
+            <h2>GET Method</h2>
+            <form action="retrieve-data.php" method="GET">
+                <div class="form-group">
+                    <label for="get-username">Username:</label>
+                    <input type="text" id="get-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="get-search">Search Term:</label>
+                    <input type="text" id="get-search" name="search" required>
+                </div>
+                <button type="submit">Submit with GET</button>
+            </form>
+            
+            <div class="info">
+                <h3>GET Method Characteristics:</h3>
+                <ul>
+                    <li>Data visible in URL</li>
+                    <li>Can be bookmarked</li>
+                    <li>Limited data size (~2048 chars)</li>
+                    <li>Good for: searches, filters</li>
+                    <li>NOT secure for sensitive data</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- POST Method Form -->
+        <div class="form-container">
+            <h2>POST Method</h2>
+            <form action="retrieve-data.php" method="POST">
+                <div class="form-group">
+                    <label for="post-username">Username:</label>
+                    <input type="text" id="post-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="post-password">Password:</label>
+                    <input type="password" id="post-password" name="password" required>
+                </div>
+                <button type="submit">Submit with POST</button>
+            </form>
+            
+            <div class="info">
+                <h3>POST Method Characteristics:</h3>
+                <ul>
+                    <li>Data hidden from URL</li>
+                    <li>Cannot be bookmarked</li>
+                    <li>No size limit</li>
+                    <li>Good for: forms, uploads</li>
+                    <li>More secure than GET</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
